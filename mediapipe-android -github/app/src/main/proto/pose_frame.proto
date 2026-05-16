@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option java_package = "com.google.mediapipe.examples.poselandmarker.proto";
+option java_outer_classname = "PoseFrameProto";
+option optimize_for = LITE_RUNTIME;
+
+message Landmark3D {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+  float visibility = 4;
+}
+
+message PoseFrame {
+  int32 frame_index = 1;
+  int64 timestamp_ns = 2;
+  repeated Landmark3D landmarks = 3;
+}
+
+message PoseFrameBatch {
+  repeated PoseFrame frames = 1;
+}

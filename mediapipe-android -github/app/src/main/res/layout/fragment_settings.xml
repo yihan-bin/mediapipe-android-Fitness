@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    路径: app/src/main/res/layout/fragment_settings.xml
+    问题6修复：分辨率标签改为明确的 1080P / 720P / 480P
+    0=1080P（默认）  1=720P（推荐）  2=480P（低端设备）
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚙ 参数设置"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="12dp" />
+
+        <!-- 模型设置 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="模型设置"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#007F8B"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="8dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="推理模型："
+                android:textSize="14sp"
+                android:minWidth="100dp" />
+            <Spinner
+                android:id="@+id/spinner_model"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:entries="@array/models_spinner_titles" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="8dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="硬件加速："
+                android:textSize="14sp"
+                android:minWidth="100dp" />
+            <Spinner
+                android:id="@+id/spinner_delegate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:entries="@array/delegate_spinner_titles" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="#DDDDDD"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- 检测参数 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="检测参数"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#007F8B"
+            android:paddingBottom="4dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="姿态检测置信度" android:textSize="13sp"/>
+            <ImageButton android:id="@+id/detection_threshold_minus"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_minus" android:contentDescription="减少"/>
+            <TextView android:id="@+id/tv_detection_conf"
+                android:layout_width="60dp" android:layout_height="wrap_content"
+                android:gravity="center" android:text="0.50" android:textSize="14sp"/>
+            <ImageButton android:id="@+id/detection_threshold_plus"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_plus" android:contentDescription="增加"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="姿态跟踪置信度" android:textSize="13sp"/>
+            <ImageButton android:id="@+id/tracking_threshold_minus"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_minus" android:contentDescription="减少"/>
+            <TextView android:id="@+id/tv_tracking_conf"
+                android:layout_width="60dp" android:layout_height="wrap_content"
+                android:gravity="center" android:text="0.50" android:textSize="14sp"/>
+            <ImageButton android:id="@+id/tracking_threshold_plus"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_plus" android:contentDescription="增加"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="姿态存在置信度" android:textSize="13sp"/>
+            <ImageButton android:id="@+id/presence_threshold_minus"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_minus" android:contentDescription="减少"/>
+            <TextView android:id="@+id/tv_presence_conf"
+                android:layout_width="60dp" android:layout_height="wrap_content"
+                android:gravity="center" android:text="0.50" android:textSize="14sp"/>
+            <ImageButton android:id="@+id/presence_threshold_plus"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_plus" android:contentDescription="增加"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="#DDDDDD"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!--
+            问题6：输入分辨率设置（帧率优化）
+            0=1080P（短边≤1080不缩放，等于原始摄像头分辨率）
+            1=720P（短边缩到720，推理速度+20~40%）
+            2=480P（短边缩到480，推理速度+50~80%）
+            关键点位 [0,1] 归一化坐标不受缩放影响
+        -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="输入分辨率（帧率优化）"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#007F8B"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#888888"
+            android:paddingBottom="8dp"
+            android:text="降低输入给模型的图像分辨率可提高推理帧率。关键点位置不受影响（始终正确映射到屏幕）。" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="4dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="输入分辨率："
+                android:textSize="14sp"
+                android:minWidth="100dp" />
+            <Spinner
+                android:id="@+id/spinner_resolution"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- 分辨率说明文字 -->
+        <TextView
+            android:id="@+id/tv_resolution_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#666666"
+            android:background="#EEF9F9"
+            android:padding="8dp"
+            android:lineSpacingMultiplier="1.4"
+            android:layout_marginBottom="8dp"
+            android:text="• 1080P：输入图像短边限制1080像素\n• 大多数摄像头采集分辨率即为此等级，通常无需额外缩放\n• 关键点精度最高，高端设备推荐" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="#DDDDDD"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- 身体参数 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="身体参数（用于校正关键点）"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#007F8B"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#888888"
+            android:paddingBottom="8dp"
+            android:text="• 身高：全身总高，包含头顶到脚底\n• 腿长：髋关节到地面，推荐填写 身高×0.47\n• 上身长：肩膀到髋关节，推荐填写 身高×0.3" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="6dp">
+            <TextView android:layout_width="100dp" android:layout_height="wrap_content"
+                android:text="身高 (cm)" android:textSize="13sp"/>
+            <EditText android:id="@+id/et_height"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="numberDecimal"
+                android:hint="默认178cm"
+                android:text="178" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="6dp">
+            <TextView android:layout_width="100dp" android:layout_height="wrap_content"
+                android:text="腿长 (cm)" android:textSize="13sp"/>
+            <EditText android:id="@+id/et_leg_length"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="numberDecimal"
+                android:hint="可选，约身高×0.47" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="8dp">
+            <TextView android:layout_width="100dp" android:layout_height="wrap_content"
+                android:text="上身长 (cm)" android:textSize="13sp"/>
+            <EditText android:id="@+id/et_torso_length"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="numberDecimal"
+                android:hint="可选，约身高×0.3" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_save_body_params"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="保存身体参数"
+            android:backgroundTint="#007F8B"
+            android:textColor="@android:color/white" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="#DDDDDD"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- 关于 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="关于"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#007F8B"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tv_about"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="#555555"
+            android:lineSpacingMultiplier="1.4"
+            android:paddingBottom="24dp" />
+    </LinearLayout>
+</ScrollView>

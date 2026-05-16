@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    路径: app/src/main/res/layout/fragment_training.xml
+    问题1修复: 删除模型选择Spinner和切换按钮
+    训练界面直接使用 SettingsFragment 中持久化的模型和参数，不再重复提供选择入口
+    用户若需切换模型，返回设置页操作，避免重复逻辑
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/training_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 相机预览 -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/view_finder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:scaleType="fillCenter" />
+
+    <!--
+        关键点叠加层
+        enablePersistentHistory 默认 false，静止3s后才设为 true
+    -->
+    <com.google.mediapipe.examples.poselandmarker.OverlayView
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 顶部控制区 -->
+    <LinearLayout
+        android:id="@+id/top_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <!-- 右上角切换摄像头 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btn_switch_camera"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="#66000000"
+                android:contentDescription="切换摄像头"
+                android:src="@drawable/ic_switch_camera" />
+        </LinearLayout>
+
+        <!--
+            当前模型信息展示（只读，不允许在训练界面修改）
+            问题1修复核心：移除 Spinner 和切换按钮，改为纯展示 TextView
+            用户需修改模型请返回设置页
+        -->
+        <TextView
+            android:id="@+id/tv_current_model_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="#AA000000"
+            android:padding="8dp"
+            android:textColor="#CCFFFFFF"
+            android:textSize="12sp"
+            android:text="当前模型：加载中..." />
+
+        <!-- 设备推荐/性能警告 -->
+        <TextView
+            android:id="@+id/tv_warning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="#AA000000"
+            android:padding="4dp"
+            android:textColor="#FFF59D"
+            android:textSize="11sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 状态面板（中部浮动） -->
+    <LinearLayout
+        android:id="@+id/training_status_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginTop="160dp"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
+
+        <!-- 录制指示器 -->
+        <TextView
+            android:id="@+id/tv_recording_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#CCCC0000"
+            android:padding="5dp"
+            android:text="● 正在录制"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- 状态文字 -->
+        <TextView
+            android:id="@+id/tv_feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="#AA000000"
+            android:padding="7dp"
+            android:textColor="#FFFF5722"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- AI动作识别 -->
+        <TextView
+            android:id="@+id/tv_ai_action"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="#AA003366"
+            android:padding="6dp"
+            android:textColor="#66CCFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 底部控制面板 -->
+    <LinearLayout
+        android:id="@+id/control_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#CC111111"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- 帧率 + 推理时间 + 周期信息 -->
+        <TextView
+            android:id="@+id/tv_metrics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="-- fps | 推理 --ms | 周期: 0 | 准备"
+            android:textColor="#AAFFFFFF"
+            android:textSize="12sp" />
+
+        <!-- 颜色说明 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="静止3秒后自动开始记录 | 🟡历史点位 🔴实时点位"
+            android:textColor="#88FFFFFF"
+            android:textSize="11sp" />
+
+        <!-- 显示运动轨迹开关 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="显示运动轨迹"
+                android:textColor="@android:color/white"
+                android:textSize="13sp" />
+
+            <Switch
+                android:id="@+id/switch_show_trail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true" />
+        </LinearLayout>
+
+        <!-- 简化关键点开关 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="简化关键点（合并对称关节）"
+                android:textColor="@android:color/white"
+                android:textSize="13sp" />
+
+            <Switch
+                android:id="@+id/switch_simplify"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- 多人检测开关 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="双人检测（性能消耗更高）"
+                android:textColor="@android:color/white"
+                android:textSize="13sp" />
+
+            <Switch
+                android:id="@+id/switch_multi_pose"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="false" />
+        </LinearLayout>
+
+        <!-- 历史点位保留时长 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_trail_timeout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="历史点位保留：60秒（默认）"
+                android:textColor="#AAFFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_set_trail_timeout"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="设置"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

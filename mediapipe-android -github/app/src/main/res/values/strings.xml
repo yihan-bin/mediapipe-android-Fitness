@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 目录: app/src/main/res/values/strings.xml -->
+<resources>
+    <string name="app_name">健身动作分析</string>
+    <string name="media_pipe">MediaPipe</string>
+    <string name="alt_bottom_sheet_chevron">展开/收起面板</string>
+    <string name="menu_settings">设置</string>
+    <string name="menu_gallery">图库</string>
+    <string name="menu_history">历史</string>
+    <string name="menu_training">训练</string>
+    <string name="tv_gallery_placeholder">点击 + 添加图片或视频以开始姿态检测</string>
+    <string name="label_inference_time">推理耗时</string>
+    <string name="label_fps">帧率</string>
+    <string name="label_delegate">硬件加速</string>
+    <string name="label_models">模型</string>
+    <string name="disclaimer_title">免责声明</string>
+    <string name="disclaimer_content">本APP仅为动作分析辅助工具，不可替代专业健身教练与医疗建议。如有伤病请咨询专业人士。所有数据仅保存在本机，不会上传至任何服务器。</string>
+    <string name="training_permission_reason">训练功能需要相机权限进行实时姿态分析，所有数据仅保存在本机。若拒绝权限，可重新进入训练页重新授权。</string>
+    <string name="camera_bottom_sheet_hint">此面板用于调整姿态检测参数和切换推理模型/硬件加速</string>
+
+    <string-array name="delegate_spinner_titles">
+        <item>CPU</item>
+        <item>GPU</item>
+    </string-array>
+
+    <string-array name="models_spinner_titles">
+        <item>Pose Landmarker Full</item>
+        <item>Pose Landmarker Lite</item>
+        <item>Pose Landmarker Heavy</item>
+    </string-array>
+</resources>

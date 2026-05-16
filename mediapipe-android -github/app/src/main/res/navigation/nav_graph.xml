@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 目录: app/src/main/res/navigation/nav_graph.xml -->
+<!-- 修复问题16/17：移除 camera_fragment，新增 settings_fragment -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/history_fragment">
+
+    <fragment
+        android:id="@+id/settings_fragment"
+        android:name="com.google.mediapipe.examples.poselandmarker.fragment.SettingsFragment"
+        android:label="SettingsFragment"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/gallery_fragment"
+        android:name="com.google.mediapipe.examples.poselandmarker.fragment.GalleryFragment"
+        android:label="GalleryFragment"
+        tools:layout="@layout/fragment_gallery" />
+
+    <fragment
+        android:id="@+id/history_fragment"
+        android:name="com.google.mediapipe.examples.poselandmarker.fragment.HistoryFragment"
+        android:label="HistoryFragment"
+        tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/review_fragment"
+        android:name="com.google.mediapipe.examples.poselandmarker.fragment.ReviewFragment"
+        android:label="ReviewFragment"
+        tools:layout="@layout/fragment_review">
+        <argument
+            android:name="sessionIdA"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="sessionIdB"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+</navigation>
